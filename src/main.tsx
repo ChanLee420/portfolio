@@ -2,7 +2,7 @@ import {useState,useRef,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowDown,ArrowUpRight,Menu,X,GitPullRequest,GitMerge} from 'lucide-react'
 import {Blocks} from './Blocks'
-import {projects,categories,type Project} from './projects'
+import {projects,categories,type Project,type Pair} from './projects'
 import '@fontsource-variable/inter'
 import 'pretendard/dist/web/variable/pretendardvariable.css'
 import './style.css'
@@ -19,6 +19,7 @@ function App(){
  const [open,toggle]=useState(false)
  const [active,setActive]=useState('Home')
  const modal=useRef<HTMLDialogElement>(null)
+ const local=(value:string|Pair)=>typeof value==='string'?value:value[l]
  const t=(ko:string,en:string)=>l?en:ko
  useEffect(()=>{document.documentElement.lang=localStorage.lang=t('ko','en')},[l])
  useEffect(()=>{
@@ -52,7 +53,7 @@ function App(){
  {projects.filter(p=>!filter||p.category===filter).map(p=>
  <button key={p.name} className="row" onClick={()=>{select(p);modal.current?.showModal();modal.current?.scrollTo(0,0)}}>
  <span className="tile"><p.icon size={32} strokeWidth={1.45}/></span>
- <span><span className="period">{p.period} · {p.status[l]}</span><strong>{p.name}</strong><span className="summary">{p.summary[l]}</span>
+ <span><span className="period">{local(p.period)} · {p.status[l]}</span><strong>{p.name}</strong><span className="summary">{p.summary[l]}</span>
  {p.stats&&<span className="stats"><GitPullRequest size={15}/>{p.stats[0]} PRs <GitMerge size={15}/>{p.stats[1]} merged</span>}</span>
  <span className="tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</span><ArrowUpRight className="arrow" size={23}/>
  </button>)}</section>
@@ -64,16 +65,19 @@ function App(){
  [t('독립 프로젝트 개발','Independent development'),'Python · Unity · Unreal Engine · Blueprint'],
  [t('기본 기능 구현과 도구 활용','Hands-on fundamentals'),'C · C++ · C# · OAuth 2.0 · GitHub'],
  [t('기존 코드 수정과 배포','Editing and deployment'),'HTML · CSS · Git · GitHub Pages'],
- [t('기초 학습','Foundational study'),'Java'],
+ [t('기초 학습','Foundational study'),t('Java · 학부 과정에서 SQL과 데이터베이스 기초 학습','Java · Undergraduate coursework in SQL and database fundamentals')],
+ [t('데이터 분석과 업무 도구','Research and office tools'),t('Excel과 RStudio로 연구 데이터 분석 · Excel, Word, PowerPoint 기본 기능 활용','Research data analysis with Excel and RStudio · Basic use of Excel, Word and PowerPoint')],
+ [t('영어','English'),t('TOEIC 980/990 (2026.01) · 2011~2012년 호주 거주 · 영어 회화 및 청취 가능','TOEIC 980/990 (Jan 2026) · Lived in Australia from 2011 to 2012 · Conversational speaking and listening')],
  [t('직접 구현한 실시간 통신','Communication code I wrote'),t('C# TCP로 Twitch IRC 채팅 수신, Python Socket.IO로 치지직 채팅 수신, 표준 출력으로 Python과 Unity 연결','Twitch IRC over TCP in C#, CHZZK chat with Python Socket.IO, and Python to Unity messaging over standard output.')],
  [t('AI 중심 구현 경험','Primarily AI-written implementations'),'TypeScript · React · Next.js · Cloudflare Workers · .NET · GitHub Actions · OBS Studio'],
- [t('AI와 작업하는 방식','Working with AI'),t('기능 요구와 설계 방향을 정한 뒤 ChatGPT와 Codex의 제안을 검토하고 수정합니다. 구현 결과는 실제 사용 흐름에 맞춰 테스트합니다. 동작만으로 확인하기 어려운 예외 처리와 보안은 별도의 검토가 필요한 영역입니다.','I define requirements and design direction, revise proposals from ChatGPT and Codex, then test the implementation against real workflows. Error handling and security need review beyond functional tests.')]
+ [t('AI 활용 경험','Experience with AI'),t('2025년에는 직접 코딩하며 ChatGPT와 Gemini에 개별 질문을 했습니다. 2026년 교통 시뮬레이션에서는 직접 작성한 상태 머신의 검증과 계산, 세부 조정에 Codex를 썼습니다. Factory Space에서는 기획과 UI 디자인, 파트 리딩, 개발, QA를 병행해 후반에는 Codex 구현 비중을 높이고 코드 확인과 테스트에 집중했습니다.','In 2025 I wrote my own code and asked ChatGPT and Gemini specific questions. In 2026 I used Codex to check calculations and fine-tune my traffic simulation state machine. Balancing planning, UI design, leadership, development and QA on Factory Space, I delegated more implementation to Codex and focused on review and testing late in the project.')],
+ [t('현재 작업 방식','Current workflow'),t('요구사항과 설계 방향을 정하고 AI가 제안한 구현안을 검토·수정합니다. 확정한 방향으로 구현한 뒤 실제 사용 흐름을 테스트하고 유지보수합니다. 익숙하지 않은 언어의 코드와 예외 처리, 보안은 동작 테스트 외에 추가 검토가 필요할 수 있습니다.','I set requirements and design direction, then review and revise AI proposals. After implementation, I test real workflows and maintain the software. Unfamiliar languages, error handling and security may require additional review beyond functional testing.')]
  ].map(([a,b])=><div key={a}><b>{a}</b><p>{b}</p></div>)}
  <a className="underline underline-offset-4" href="https://github.com/TereBin/Discord_Translation_Bot" target="_blank" rel="noreferrer">{t('다른 Python 작업 · Discord 번역 봇','More Python work · Discord Translation Bot')} ↗</a></div></section>
  <section id="Background" className="info"><h2>Background</h2><div className="entries">
  {[
- ['2026.01 – 07',t('원티드 AI Agent & 언리얼 개발자 협업과정 3기 수료','Wanted AI Agent & Unreal Developer Collaboration · Cohort 3'),t('매월 팀 프로젝트에 참여했습니다. 첫 과제는 NLS_Dishonored, 최종 과제는 Factory Space였습니다. 중간 과제로 교통 시뮬레이션 등을 다뤘습니다.','Monthly team projects included NLS_Dishonored, a traffic simulation and the Factory Space capstone.')],
- ['2019.03 – 2026.02',t('서강대학교 졸업','Sogang University · Graduated'),t('아트&테크놀로지(예술공학사) · 컴퓨터공학(공학사) 복수전공','Double major in Art & Technology and Computer Science')],
+ ['2026.01.12 – 2026.07.09',t('원티드 AI Agent & 언리얼 개발자 협업과정 3기 수료','Wanted AI Agent & Unreal Developer Collaboration · Cohort 3'),t('매월 팀 프로젝트에 참여했습니다. 첫 과제는 NLS_Dishonored, 최종 과제는 Factory Space였습니다. 중간 과제로 교통 시뮬레이션 등을 다뤘습니다.','Monthly team projects included NLS_Dishonored, a traffic simulation and the Factory Space capstone.')],
+ ['2019.03 – 2026.02',t('서강대학교 졸업','Sogang University · Graduated'),t('1전공 아트&테크놀로지(예술공학사) · 2전공 컴퓨터공학(공학사) 복수전공','Double major in Art & Technology and Computer Science · Two bachelor’s degrees')],
  ['2022 –',t('코스앤코믹페스티벌 운영 스태프','Cos & Comic Festival staff'),t('짐보관 현장 운영과 접수 시스템 기획·테스트','Storage counter operations, kiosk planning and testing')],
  ['2019.12 –',t('인터넷 방송','Livestreaming'),t('방송 알림 자동화와 OBS 도구 기획의 출발점','The starting point for my notification service and OBS tools')]
  ].map(([date,title,body])=><div key={date}><span className="period">{date}</span><b>{title}</b><p>{body}</p></div>)}</div></section>
@@ -84,13 +88,14 @@ function App(){
  {item&&<article key={item.name}>
  <div className="dialogBar"><item.icon size={26}/><span>{categories[item.category][l]} · {item.status[l]}</span><button autoFocus aria-label={t('닫기','Close')} onClick={()=>modal.current?.close()}><X/></button></div>
  <h2 id="detail">{item.name}</h2><p className="lead">{item.summary[l]}</p>
- <dl>{[[t('개발 기간','Development'),item.period],[t('구성','Team'),item.team[l]],[t('담당 역할','Role'),item.role[l]],[t('코드 작성','Code authorship'),item.ai[l]],[t('기술','Stack'),item.tags.join(' · ')]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+ <dl>{[[t('개발 기간','Development'),local(item.period)],[t('구성','Team'),item.team[l]],[t('담당 역할','Role'),item.role[l]],[t('코드 작성','Code authorship'),item.ai[l]],[t('기술','Stack'),item.tags.join(' · ')]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
  <h3>{t('개발 과정','Development notes')}</h3>
  <ul>{item.story.map(line=><li key={line[0]}>{line[l]}</li>)}</ul>
  {item.parts?.map(part=><details key={part.name}><summary>{part.name} <small>{part.date}</small></summary><p>{part.body[l]}</p>
- {part.repo&&<a href={'https://github.com/TereBin/'+part.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</details>)}
+ {part.repo&&<a href={'https://github.com/TereBin/'+part.repo} target="_blank" rel="noreferrer">{t('소스','Source')} ↗</a>}
+ {part.release&&<a className="ml-4" href={'https://github.com/TereBin/'+part.release} target="_blank" rel="noreferrer">{t('배포','Releases')} ↗</a>}</details>)}
  <h3>{t('결과','Outcome')}</h3><p>{item.outcome[l]}</p>
- {item.links&&<div className="flex gap-4 flex-wrap mt-6">{item.links.map(([title,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{title} ↗</a>)}</div>}
+ {item.links&&<div className="flex gap-4 flex-wrap mt-6">{item.links.map(([title,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{local(title)} ↗</a>)}</div>}
  </article>}</dialog>
  </>
 }

@@ -1,12 +1,12 @@
-import {Factory, Radio, Monitor, Bot, Globe, Swords, Clapperboard, BookOpen, type LucideIcon} from 'lucide-react'
-export const categories = [['전체','All'],['게임','Games'],['방송 도구','Streaming'],['행사 운영','Events'],['웹','Web']] as const
+import {Activity, Car, Factory, Radio, Monitor, Bot, Globe, Swords, Clapperboard, BookOpen, type LucideIcon} from 'lucide-react'
+export const categories = [['전체','All'],['게임','Games'],['방송 도구','Streaming'],['행사 운영','Events'],['웹','Web'],['연구·시뮬레이션','Research & Simulation']] as const
 export type Pair = [string,string]
 export type Project = {
  name:string
- category:1|2|3|4
+ category:1|2|3|4|5
  icon:LucideIcon
  tags:string[]
- period:string
+ period:string|Pair
  status:Pair
  team:Pair
  role:Pair
@@ -14,8 +14,8 @@ export type Project = {
  summary:Pair
  story:Pair[]
  outcome:Pair
- parts?:{name:string, date:string, body:Pair, repo?:string}[]
- links?:[string,string][]
+ parts?:{name:string, date:string, body:Pair, repo?:string, release?:string}[]
+ links?:[string|Pair,string][]
  stats?:[number,number]
 }
 const solo:Pair=['1인','Solo']
@@ -26,7 +26,7 @@ export const projects:Project[]=[
 {
  name:'Factory Space',icon:Factory,category:1,tags:['Unreal Engine','C++','WebSocket'],
  period:'2026.05 – 07',status:['교육과정 최종작','Capstone'],team:['6명 · 언리얼 4명, AI 2명','6 people · 4 Unreal, 2 AI'],
- role:['언리얼 파트장 · 메인 기획 · 개발 · QA · 발표','Unreal team lead, lead designer, developer, QA and presenter'],
+ role:['언리얼 파트장 · 메인 기획 · UI 디자인 · 개발 · QA · 발표','Unreal team lead, lead designer, UI design, development, QA and presentation'],
  ai:['직접 작성과 Codex 구현 병행 · 후반에는 코드 검토와 테스트 비중 확대','Shared implementation with Codex, shifting toward code review and testing late in development.'],
  summary:['공장 운영 게임에서 기계와 물류 시스템을 맡고 AI 에이전트가 공장 병목을 짚어 주도록 연결했습니다.','Led Unreal development on a factory game and connected its simulation to AI agents that identify bottlenecks.'],
  stats:[71,70],
@@ -48,9 +48,9 @@ export const projects:Project[]=[
  ['설치기는 OBS 버전과 설치된 파일을 확인하고 정식 릴리스를 받아 SHA-256으로 검사합니다. 한 플러그인의 설치가 실패해도 나머지는 계속 진행하고 결과를 각각 표시합니다.','The installer checks OBS and installed versions, verifies stable downloads with SHA-256 and reports each result separately so one failure does not interrupt other installations.']],
  outcome:['스트리머에게 배포한 뒤 사용 모습을 관찰하고 피드백을 받아 도크 크기, 알림음, 확장 프로그램 설치 방식을 개선했습니다.','After rollout, observation and streamer feedback led to changes in dock sizing, audio alerts and extension installation.'],
  parts:[
- {name:'Ping',date:'2026.09.28 –',repo:'OBSChzzkPing',body:['OBS 송출 후 치지직에서 실제 방송 시작을 확인합니다. 이전 방송 제목이 뜨던 문제는 최신 정보로 Discord 메시지를 직접 구성해 해결했습니다. X는 비용을 고려해 작성창만 채우고 게시 여부는 사용자가 결정합니다.','Ping checks that CHZZK is live after OBS starts. Building Discord embeds from current metadata avoids stale titles. To control API costs, it opens a prefilled X draft for the streamer to publish.']},
- {name:'LiveEditor',date:'2026.09.28 –',repo:'OBSChzzkLiveEditor',body:['전체 스튜디오 화면 대신 좁은 OBS 도크에서 제목·카테고리·태그를 바꿉니다. 저장 후 다시 조회해 반영 여부를 확인하고 인증이 만료되면 갱신 후 한 번 재시도합니다.','A compact OBS dock edits titles, categories and tags. It reads the values back after saving and retries once after refreshing expired credentials.']},
- {name:'Event',date:'2026.10.27 –',repo:'OBSChzzkEvent',body:['로그인된 스튜디오 리모컨에서 브라우저 확장이 팔로우 이벤트를 로컬 OBS로 전달합니다. 중복을 걸러 내고 다른 장면에 있는 동안 알림을 보관합니다. 요청을 받아 OBS 믹서에서 조절하는 알림음을 추가했습니다.','A browser extension forwards follows from a signed-in studio remote to local OBS. It filters duplicates and queues alerts while the source is hidden. Streamer feedback led to audio controls in the OBS mixer.']}],
+ {name:'Ping',date:'2026.09.28 –',repo:'OBSChzzkPing',release:'OBSChzzkPing-Release',body:['OBS 송출 후 치지직에서 실제 방송 시작을 확인합니다. 이전 방송 제목이 뜨던 문제는 최신 정보로 Discord 메시지를 직접 구성해 해결했습니다. X는 비용을 고려해 작성창만 채우고 게시 여부는 사용자가 결정합니다. TLA_Bot의 상시 서버 운영 부담을 줄이기 위해 Discord OAuth 승인과 웹훅 생성은 Cloudflare Workers가, 방송 확인과 알림 전송은 로컬 OBS가 맡습니다.','Ping checks that CHZZK is live after OBS starts. Building Discord embeds from current metadata avoids stale titles. To control API costs, it opens a prefilled X draft for the streamer to publish. To avoid maintaining an always-on server as I did for TLA_Bot, I split the work between Cloudflare Workers for Discord OAuth and webhook creation and local OBS for live checks and notifications.']},
+ {name:'LiveEditor',date:'2026.09.28 –',repo:'OBSChzzkLiveEditor',release:'OBSChzzkLiveEditor-Releases',body:['전체 스튜디오 화면 대신 좁은 OBS 도크에서 제목·카테고리·태그를 바꿉니다. 저장 후 다시 조회해 반영 여부를 확인하고 인증이 만료되면 갱신 후 한 번 재시도합니다. 초기 Windows Defender 오탐은 Microsoft에 정상 파일 검토를 요청해 대응했습니다.','A compact OBS dock edits titles, categories and tags. It reads the values back after saving and retries once after refreshing expired credentials. I submitted a false-positive report to Microsoft after Windows Defender flagged an early build.']},
+ {name:'Event',date:'2026.10.27 –',repo:'OBSChzzkEvent',release:'OBSChzzkEvent-Releases',body:['로그인된 스튜디오 리모컨에서 브라우저 확장이 팔로우 이벤트를 로컬 OBS로 전달합니다. 중복을 걸러 내고 다른 장면에 있는 동안 알림을 보관합니다. 요청을 받아 OBS 믹서에서 조절하는 알림음을 추가했습니다. 사용자가 개발자 모드 설치에 어려움을 겪는 모습을 보고 Chrome 웹 스토어로 배포 방식을 바꿨습니다.','A browser extension forwards follows from a signed-in studio remote to local OBS. It filters duplicates and queues alerts while the source is hidden. Streamer feedback led to audio controls in the OBS mixer. Watching users struggle with developer mode prompted me to distribute the extension via the Chrome Web Store.']}],
  links:[['OBSChzzk',github+'TereBin/OBSChzzk'],['Postype','https://www.postype.com/@terebin']]
 },
 {
@@ -60,8 +60,22 @@ export const projects:Project[]=[
  summary:['시청자 투표로 이야기가 갈리고 스트리머가 실시간으로 연기하는 밸런타인데이 방송용 라이브 노벨입니다.','A live visual novel for Valentine’s Day with audience voting and real-time performances by streamers.'],
  story:[
  ['첫 Unity 프로젝트에서 Twitch SDK 없이 C# TCP로 IRC 채팅을 읽었습니다. 닉네임별로 마지막 투표만 집계하고 남은 시간과 득표율을 표시한 뒤 결과에 따라 장면을 전환했습니다.','For my first Unity project, I parsed Twitch IRC over TCP in C# without a Twitch SDK. I counted the latest vote per viewer, displayed results and time remaining, then loaded the winning scene.'],
- ['VTube Studio의 합방 출력을 Klak Spout으로 Unity에 합성했습니다. 진행자가 모델 위치를 조절하고 대사를 넘기도록 만들고 장면별로 표정, 배경, 소리와 전환 효과를 연결했습니다.','I composited VTube Studio’s group feed in Unity via Klak Spout, gave the host model and dialogue controls, and coordinated expressions, backgrounds, sound and transitions.']],
- outcome:['본편 4개 에피소드에 투표 7회와 엔딩 2개를 구성했습니다. 약 90분 분량으로 한 차례 생방송을 마쳤습니다.','Four episodes, seven votes and two endings went live in a single broadcast with about 90 minutes of gameplay.']
+ ['VTube Studio의 합방 출력을 Klak Spout으로 Unity에 합성했습니다. 진행자가 모델 위치를 조절하고 대사를 넘기도록 만들고 장면별로 표정, 배경, 소리와 전환 효과를 연결했습니다.','I composited VTube Studio’s group feed in Unity via Klak Spout, gave the host model and dialogue controls, and coordinated expressions, backgrounds, sound and transitions.'],
+ ['Twitch 채팅 파싱과 Klak Spout 설정에 어려움을 겪었습니다. 화면 색이 어둡게 보이는 문제를 해결한 뒤 다른 개발자가 올린 GitHub 이슈에 설정 방법을 공유했습니다.','Parsing Twitch chat and configuring Klak Spout were challenging. After resolving a color darkening issue, I shared the settings in another developer’s GitHub issue.']],
+ outcome:['본편 38개와 DLC 1개로 총 39개의 Unity 장면을 제작했습니다. 본편 4개 에피소드에 투표 7회와 엔딩 2개를 구성했습니다. 약 90분 분량으로 한 차례 생방송을 마쳤습니다.','I built 39 Unity scenes, 38 for the main story and one for DLC. Four episodes, seven votes and two endings went live in a single broadcast with about 90 minutes of gameplay.'],
+ links:[[['방송 영상','Broadcast'],'https://www.youtube.com/watch?v=DyWfz6hsELY'],[['설정 방법 공유','Setup discussion'],github+'keijiro/KlakSpout/issues/95']]
+},
+{
+ name:'Potenup Traffic Simulation',icon:Car,category:5,tags:['Unreal Engine 5','C++','FSM'],
+ period:['2026년 4월 초 – 5월 중순','Early April – mid-May 2026'],status:['교육 프로젝트','Course project'],team:['3명','3 people'],
+ role:['차량 제어 · 주변 상황 인식 · 상태 머신 설계 및 구현','Vehicle control, perception and state machine design and implementation'],
+ ai:['기본 상태 머신 직접 작성 · Codex로 검증, 계산 및 세부 조정','I wrote the core state machine and used Codex for validation, calculations and fine-tuning.'],
+ summary:['여의도 도로망을 본뜬 시뮬레이션에서 차량이 주변 상황에 따라 주행 방식을 선택하는 상태 머신을 구현했습니다.','I built a state machine that selects driving behaviors based on nearby conditions in a simulation of Yeouido’s roads.'],
+ story:[
+ ['차량의 기본 상태를 정의하고 주변 상황에 따라 어떤 주행 행동을 선택할지 C++로 구현했습니다.','I defined the core vehicle states and implemented the logic for selecting driving behaviors in C++.'],
+ ['복잡한 도로 구조에서 주변 차량을 인식하는 일이 가장 어려웠습니다. 주변 차량을 감지하는 범위와 앞차에 접근할 때의 감속률을 조정했습니다.','Detecting nearby vehicles on the complex road network was the main challenge. I tuned the detection range and the deceleration rate when approaching a vehicle ahead.']],
+ outcome:['실제 지도를 바탕으로 차량 제어 로직을 개발하면서 직접 작성한 코드를 검증하는 데 Codex를 활용하기 시작했습니다.','While developing vehicle controls for a real road layout, I began using Codex to check my own code.'],
+ links:[['GitHub',github+'ChanLee420/UE5-Potenup_TrafficSimulation']]
 },
 {
  name:'event_package',category:3,icon:Monitor,tags:['.NET 7','Windows'],period:'2026.09.21 –',status:ongoing,team:solo,
@@ -70,8 +84,8 @@ export const projects:Project[]=[
  summary:['행사 짐보관소의 종이 명부를 고객용 접수 화면과 직원용 보관·수령 화면으로 바꿨습니다.','Replaced paper logs at event storage counters with customer check-in and staff pickup screens.'],
  story:[
  ['종이 명부는 앞사람의 연락처가 보이고 손글씨를 읽기 어려웠습니다. 행사장 노트북을 로컬 서버로 쓰고 iPad에서 고객 입력 화면을 테스트했습니다.','Paper logs exposed previous entries and made handwriting difficult to read. I used the event laptop as a local server and tested customer check-in on an iPad.'],
- ['직원은 입금과 수령을 확인하고 이름이나 연락처로 짐을 찾습니다. 매번 입력하던 분실 카드 번호는 미리 등록해 자동으로 건너뛰고, 요청에 따라 긴 목록의 위아래로 이동하는 버튼을 추가했습니다.','Staff can check payment and pickup status and search by name or contact. Saved exclusions skip lost card numbers automatically. Staff requests led to shortcuts for navigating long lists.']],
- outcome:['코스앤코믹페스티벌과 GT Cosplay Festival에서 사용했습니다. 최대 50개 창구를 설정할 수 있으며 실제 현장에서는 한 창구로 운영했습니다.','Used at Cos & Comic Festival and GT Cosplay Festival. Both ran a single counter, while configuration supports up to 50.'],
+ ['직원은 입금과 수령을 확인하고 이름이나 연락처로 짐을 찾습니다. 매번 입력하던 분실 카드 번호는 미리 등록해 자동으로 건너뛰고, 요청에 따라 목록 상단·하단으로 바로 이동하는 버튼과 하단에서 결번을 처리하는 버튼을 추가했습니다.','Staff can check payment and pickup status and search by name or contact. Saved exclusions skip lost card numbers automatically. Staff requests led to shortcuts to the top and bottom of long lists and a button to skip numbers at the bottom.']],
+ outcome:['코스앤코믹페스티벌과 GT Cosplay Festival에서 사용했으며 한 행사에서 짐을 200개 이상 접수했습니다. 최대 50개 창구를 설정할 수 있으며 실제 현장에서는 한 창구로 운영했습니다.','Used at Cos & Comic Festival and GT Cosplay Festival, with at least 200 items checked in at one event. Both ran a single counter, while configuration supports up to 50.'],
  links:[['GitHub',github+'TereBin/event_package']]
 },
 {
@@ -95,6 +109,19 @@ export const projects:Project[]=[
  links:[['GitHub',github+'ChanLee420/NLS_Dishonored']]
 },
 {
+ name:'Home Automation (2017 STEAM R&E)',icon:Activity,category:5,tags:['Excel','RStudio'],
+ period:'2017.05 – 2017.11',status:['연구 완료','Completed research'],team:['김포고등학교 연구팀 5명','Gimpo High School · 5 researchers'],
+ role:['데이터 분석 · 수면 판별 알고리즘 설계 · 회로 제작 지원','Data analysis, sleep detection algorithm design and circuit assembly support'],
+ ai:['AI 미사용','No AI used'],
+ summary:['웨어러블 센서로 수면 상태를 판별하고 그 결과에 따라 전자기기 전원을 제어하는 연구에 참여했습니다.','Our team used wearable sensor data to detect sleep and automatically control electrical devices.'],
+ story:[
+ ['교육부와 한국과학창의재단이 공동 공모한 STEAM R&E 연구에 참여했습니다. Excel과 RStudio로 데이터를 분석해 10분 단위 움직임 측정값의 분산으로 수면 상태를 판별하는 알고리즘을 설계했습니다.','Our team joined the STEAM R&E program organized by Korea’s Ministry of Education and the Korea Foundation for the Advancement of Science and Creativity. I used Excel and RStudio to design a sleep detection algorithm based on the variance of motion readings over ten-minute windows.'],
+ ['수면 실험 참가자를 구하고 직접 만든 팔찌에서 신뢰할 만한 측정값을 얻기가 어려웠습니다. 팀은 심박 대신 가속도를 측정하고 온도 센서로 팔찌 착용 여부를 확인했습니다.','Recruiting participants and getting reliable wristband readings proved difficult. We switched from heart rate to acceleration and used temperature to detect whether the band was worn.'],
+ ['저는 회로 제작을 일부 도왔습니다. 팀은 Arduino, Raspberry Pi, Python, MySQL, Bluetooth를 활용해 센서 데이터 수집부터 수면 판별, 릴레이를 통한 전원 제어까지 연결한 시제품을 만들었습니다.','I helped assemble the circuit. The team used Arduino, Raspberry Pi, Python, MySQL and Bluetooth to build a prototype connecting sensor readings and sleep detection to relay-based power control.']],
+ outcome:['관심을 두고 있던 컴퓨터공학을 진로로 확정한 계기가 됐습니다.','The project confirmed my decision to pursue computer science, a field I was already interested in.'],
+ links:[[['연구 코드','Research code'],github+'flthtmtlf/2017STEAMRnE_HomeAutomation']]
+},
+{
  name:'NRNR Portfolio',category:4,icon:Globe,tags:['React','GitHub Pages'],period:'2024.02.06 –',status:ongoing,team:['디자이너와 협업','Designer collaboration'],
  role:['웹 개발 · 기능 제안 · 배포 · 유지보수','Web development, feature proposals, deployment and maintenance'],
  ai:['초기 버전 직접 작성 · 2026년 7월 Codex로 리팩터링','I wrote the original site. Codex refactored it in July 2026.'],
@@ -104,7 +131,7 @@ export const projects:Project[]=[
  ['작품이 늘면서 이미지 로딩을 재검토했습니다. 갤러리와 팝업에 지연 로딩을 적용하고 모바일 메뉴를 가로로 스크롤할 수 있게 했습니다. 기존 60장 제한도 없앴습니다.','As the collection grew, the refactor introduced lazy loading for the gallery and viewer, horizontal mobile navigation and access to the full collection beyond the previous 60-image limit.']],
  outcome:['디자이너의 요청에 따라 연도와 작품을 추가하고 배포합니다. 디자인과 전시 작품의 권리는 디자이너 냐롱냐롱에게 있습니다.','I publish updates as the designer adds work. NyarongNyarong owns the design and artwork.'],
  parts:[{name:'Portfolio · HTML',date:'',body:['같은 디자이너의 별도 포트폴리오는 직접 이미지를 교체하기 쉽도록 정적 HTML을 선택했습니다. Codex가 코드를 전부 작성했고 저는 GitHub Pages에 배포하고 수정 방법을 안내했습니다.','For the designer’s second portfolio I chose static HTML for easy image replacement. Codex wrote all the code. I deployed the site on GitHub Pages and showed the designer how to edit it.']}],
- links:[['NRNR Portfolio','https://nyarongnyarong.github.io/']]
+ links:[[['스트리머 포트폴리오','Streamer portfolio'],'https://nyarongnyarong.github.io/'],[['디자이너 포트폴리오','Designer portfolio'],'https://nyarongnyarong.github.io/kyh-portfolio/']]
 },
 {
  name:'세상에 한 획을 그을',category:1,icon:BookOpen,tags:['Unity','C#','Python'],period:'2025.05.08 – 07.17',status:['외주 중단','Halted'],team:['5명 · 개발 1명','5 people · sole developer'],
