@@ -103,6 +103,7 @@ article{padding-top:0;overflow-wrap:anywhere}
 .viewer[open]{display:flex;flex-direction:column;width:min(1100px,96vw);height:92dvh;max-height:92dvh;overflow:hidden}
 .viewerBar{display:flex;align-items:center;padding:12px;gap:12px;font-size:14px}
 .viewerBar span{margin-right:auto}
+.maskNote{display:block;margin-top:4px;color:#606060;font-size:12px;font-weight:400;font-style:normal;line-height:1.5;overflow-wrap:anywhere}
 .viewerBar button:first-of-type{padding:6px 10px;background:#eee;white-space:nowrap}
 .imagePane{overflow:auto;flex:1;background:#f5f5f5;display:flex;overscroll-behavior:contain}
 .imagePane img{margin:auto;flex:none;max-height:100%;width:auto;height:auto;object-fit:contain}

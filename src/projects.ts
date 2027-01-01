@@ -6,7 +6,7 @@ export type Project = {
  category:1|2|3|4|5
  icon:LucideIcon
  logo?:string
- screens?:{file:string, caption:Pair, alt:Pair}[]
+ screens?:{file:string, caption:Pair, alt:Pair, masked?:Pair}[]
  tags:string[]
  period:string|Pair
  status:Pair
@@ -44,7 +44,7 @@ export const projects:Project[]=[
  screens:[
   {file:'./obschzzk/installer.png',caption:['통합 설치 프로그램 — 플러그인 선택 및 버전 확인','Unified installer — plugin selection and version checks'],alt:['세 플러그인의 설치 버전과 최신 버전을 비교하는 창','Installer comparing installed and latest versions of three plugins']},
   {file:'./obschzzk/live-editor.png',caption:['LiveEditor — OBS 도크에서 방송 정보 편집','LiveEditor — editing stream information in an OBS dock'],alt:['방송 제목, 카테고리, 태그를 수정하는 도크','Dock with stream title, category and tag controls']},
-  {file:'./obschzzk/ping.png',caption:['Ping — Discord 및 X 방송 알림 설정','Ping — Discord and X notification settings'],alt:['Discord 메시지와 X 게시물 문구를 설정하는 창','Settings for Discord messages and X post templates']},
+  {file:'./obschzzk/ping.png',masked:['치지직·Discord 채널 ID와 수동 웹훅 입력란을 가렸습니다.','CHZZK and Discord channel IDs and the manual webhook field are masked.'],caption:['Ping — Discord 및 X 방송 알림 설정','Ping — Discord and X notification settings'],alt:['Discord 메시지와 X 게시물 문구를 설정하는 창','Settings for Discord messages and X post templates']},
   {file:'./obschzzk/event-test.png',caption:['Event — 브라우저 확장 프로그램 연결 테스트','Event — browser extension connection test'],alt:['OBS 연결 상태와 테스트 알림 전송 버튼','OBS connection status and test notification button']},
   {file:'./obschzzk/event-alert.png',caption:['Event — OBS 팔로우 알림 표시','Event — follow alert displayed in OBS'],alt:['캐릭터와 팔로우 감사 문구가 표시된 알림','Follow notification showing a character and a thank-you message']}
  ],
@@ -90,7 +90,7 @@ export const projects:Project[]=[
 {
  name:'event_package',category:3,icon:Monitor,tags:['.NET 7','Windows'],period:'2026.09.21 –',status:ongoing,team:solo,
  screens:[
-  {file:'./gallery/event-package-customer-admin.png',caption:['고객용 접수 화면과 스태프용 짐보관 관리 화면','Customer check-in and staff luggage management screens'],alt:['왼쪽에 이름과 연락처 입력 양식, 오른쪽에 보관 건수와 검색, 결번 관리 기능이 있는 빈 고객 목록','A check-in form on the left and an empty staff dashboard with storage counts, search and number exclusions on the right']}
+  {file:'./gallery/event-package-customer-admin.png',masked:['행사명과 이름·연락처 입력 예시를 가렸습니다. 주소창과 작업표시줄은 잘라냈습니다.','The event name and sample name and phone number are masked. The address bar and taskbar were cropped out.'],caption:['고객용 접수 화면과 스태프용 짐보관 관리 화면','Customer check-in and staff luggage management screens'],alt:['왼쪽에 이름과 연락처 입력 양식, 오른쪽에 보관 건수와 검색, 결번 관리 기능이 있는 빈 고객 목록','A check-in form on the left and an empty staff dashboard with storage counts, search and number exclusions on the right']}
  ],
  role:['현장 기획 · 요구사항 정의 · 기기 테스트 · 배포 및 운영','Field research, requirements, device testing, releases and operations'],
  ai:['AI가 코드 구현과 리팩터링 담당','AI handled coding and refactoring.'],
@@ -138,7 +138,7 @@ export const projects:Project[]=[
  name:'NRNR Portfolio',category:4,icon:Globe,tags:['React','GitHub Pages'],period:'2024.02.06 –',status:ongoing,team:['디자이너와 협업','Designer collaboration'],
  screens:[
   {file:'./gallery/nrnr-design-draft.png',caption:['디자이너 냐롱냐롱이 제공한 초기 시안','Initial layout by designer NyarongNyarong'],alt:['짙은 회색 메뉴와 넓은 흰색 콘텐츠 영역으로 나뉜 디자인 시안','Design draft with a dark gray sidebar and a wide white content area']},
-  {file:'./gallery/nrnr-gallery.png',caption:['시안을 바탕으로 React로 구현한 작품 갤러리','React gallery based on the designer’s layout'],alt:['왼쪽 메뉴 옆에 디자인 작품이 격자로 배열된 화면. 연락처와 QR 코드는 가려져 있습니다.','A grid of design work beside a sidebar, with contact details and QR codes masked']}
+  {file:'./gallery/nrnr-gallery.png',masked:['작품 속 연락처와 QR 코드를 가렸습니다.','Contact details and QR codes in the artwork are masked.'],caption:['시안을 바탕으로 React로 구현한 작품 갤러리','React gallery based on the designer’s layout'],alt:['왼쪽 메뉴 옆에 디자인 작품이 격자로 배열된 화면','A grid of design work beside a sidebar']}
  ],
  role:['웹 개발 · 기능 제안 · 배포 · 유지보수','Web development, feature proposals, deployment and maintenance'],
  ai:['초기 버전 직접 작성 · 2026년 7월 Codex로 리팩터링','I wrote the original site. Codex refactored it in July 2026.'],

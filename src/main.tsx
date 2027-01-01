@@ -22,6 +22,9 @@ function Screens({images,l}:{images:NonNullable<Project['screens']>,l:number}){
  const [current,setCurrent]=useState(0)
  const [full,setFull]=useState(false)
  const image=images[current]
+ const caption=(screen:typeof image)=><>{screen.caption[l]}
+  {screen.masked&&<em className="maskNote">{screen.masked[l]}</em>}
+ </>
 
  return <>
   <h3>{l?'Gallery':'갤러리'}</h3>
@@ -30,14 +33,14 @@ function Screens({images,l}:{images:NonNullable<Project['screens']>,l:number}){
     setCurrent(i);setFull(false);viewer.current?.showModal()
    }}>
     <img loading="lazy" src={screen.file} alt={screen.alt[l]}/>
-    {screen.caption[l]}
+    {caption(screen)}
    </button>)}
   </div>
   <dialog className="viewer" ref={viewer} aria-labelledby="screenTitle" onClick={e=>{
    if(e.target===viewer.current)viewer.current.close()
   }}>
    <div className="viewerBar">
-    <span id="screenTitle">{image.caption[l]}</span>
+    <span id="screenTitle">{caption(image)}</span>
     <button aria-pressed={full} onClick={()=>setFull(!full)}>{full?(l?'Fit':'맞춤'):(l?'Actual size':'원본 크기')}</button>
     <button autoFocus aria-label={l?'Close image':'이미지 닫기'} onClick={()=>viewer.current?.close()}><X/></button>
    </div>
