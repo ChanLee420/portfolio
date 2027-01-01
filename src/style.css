@@ -71,6 +71,7 @@ h2{font-size:30px}
 .row{gap:12px;grid-template-columns:48px 1fr 20px;padding:22px 0}
 .tile{width:48px;border-radius:10px}
 .tile svg{width:24px}
+.tile .projectLogo{width:30px;height:auto}
 .arrow{align-self:start}
 strong{font-size:19px}
 .summary{font-size:14px}
@@ -91,6 +92,23 @@ dialog{width:min(680px,94vw);overscroll-behavior:contain}
 article{padding-top:0;overflow-wrap:anywhere}
 .dialogBar{display:flex;align-items:center;gap:12px;color:#555;font-size:14px;background:white;position:sticky;top:0;padding:14px 0;border-bottom:1px solid #eee}
 .dialogBar button{margin-left:auto;position:static}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.screens button,.viewer button{position:static;border-radius:6px;padding:0}
+.screens button{text-align:left;align-self:start;font-size:13px;line-height:1.5;cursor:zoom-in}
+.screens img{width:100%;height:132px;object-fit:contain;border:1px solid #ddd;border-radius:6px;background:#f6f6f6;margin-bottom:6px}
+.screens button:hover img{border-color:#333}
+.viewer[open]{display:flex;flex-direction:column;width:min(1100px,96vw);height:92dvh;max-height:92dvh;overflow:hidden}
+.viewerBar{display:flex;align-items:center;padding:12px;gap:12px;font-size:14px}
+.viewerBar span{margin-right:auto}
+.viewerBar button:first-of-type{padding:6px 10px;background:#eee;white-space:nowrap}
+.imagePane{overflow:auto;flex:1;background:#f5f5f5;display:flex;overscroll-behavior:contain}
+.imagePane img{margin:auto;flex:none;max-height:100%;width:auto;height:auto;object-fit:contain}
+.imagePane img.full{max-height:none;max-width:none}
+@media(max-width:600px){
+ .screens{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .screens img{height:108px}
+ .viewerBar{font-size:12px;gap:8px}
+}
 article p{margin-top:6px}
 article dl{background:#f6f6f6;padding:16px;border-radius:10px;margin-top:20px;font-size:14px}
 article dl div{display:grid;grid-template-columns:24% 1fr;gap:8px}

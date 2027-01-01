@@ -12,6 +12,41 @@ const profiles=['TereBin','ChanLee420']
 function Github(){
  return <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.14c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
 }
+function ProjectIcon({project,size}:{project:Project,size:number}){
+ const [failed,setFailed]=useState(false)
+ if(!project.logo||failed)return <project.icon size={size} strokeWidth={size===32?1.45:2}/>
+ return <img className="projectLogo" src={project.logo} alt="" width={size+8} height={size+8} onError={()=>setFailed(true)}/>
+}
+function Screens({images,l}:{images:NonNullable<Project['screens']>,l:number}){
+ const viewer=useRef<HTMLDialogElement>(null)
+ const [current,setCurrent]=useState(0)
+ const [full,setFull]=useState(false)
+ const image=images[current]
+
+ return <>
+  <h3>{l?'Screenshots':'실행 화면'}</h3>
+  <div className="screens">
+   {images.map((screen,i)=><button key={screen.file} aria-haspopup="dialog" onClick={()=>{
+    setCurrent(i);setFull(false);viewer.current?.showModal()
+   }}>
+    <img loading="lazy" src={screen.file} alt={screen.alt[l]}/>
+    {screen.caption[l]}
+   </button>)}
+  </div>
+  <dialog className="viewer" ref={viewer} aria-labelledby="screenTitle" onClick={e=>{
+   if(e.target===viewer.current)viewer.current.close()
+  }}>
+   <div className="viewerBar">
+    <span id="screenTitle">{image.caption[l]}</span>
+    <button aria-pressed={full} onClick={()=>setFull(!full)}>{full?(l?'Fit':'맞춤'):(l?'Actual size':'원본 크기')}</button>
+    <button autoFocus aria-label={l?'Close image':'이미지 닫기'} onClick={()=>viewer.current?.close()}><X/></button>
+   </div>
+   <div className="imagePane" key={current+String(full)} tabIndex={0}>
+    <img className={full?'full':''} src={image.file} alt={image.alt[l]}/>
+   </div>
+  </dialog>
+ </>
+}
 function App(){
  const [l,language]=useState(localStorage.lang==='en'?1:0)
  const [filter,setFilter]=useState(0)
@@ -52,7 +87,7 @@ function App(){
  <div className="filters">{categories.map((c,i)=><button key={i} aria-pressed={filter===i} onClick={()=>setFilter(i)}>{c[l]}</button>)}</div></div>
  {projects.filter(p=>!filter||p.category===filter).map(p=>
  <button key={p.name} className="row" onClick={()=>{select(p);modal.current?.showModal();modal.current?.scrollTo(0,0)}}>
- <span className="tile"><p.icon size={32} strokeWidth={1.45}/></span>
+ <span className="tile"><ProjectIcon project={p} size={32}/></span>
  <span><span className="period">{local(p.period)} · {p.status[l]}</span><strong>{p.name}</strong><span className="summary">{p.summary[l]}</span>
  {p.stats&&<span className="stats"><GitPullRequest size={15}/>{p.stats[0]} PRs <GitMerge size={15}/>{p.stats[1]} merged</span>}</span>
  <span className="tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</span><ArrowUpRight className="arrow" size={23}/>
@@ -86,9 +121,10 @@ function App(){
  </main>
  <dialog ref={modal} aria-labelledby="detail" onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
  {item&&<article key={item.name}>
- <div className="dialogBar"><item.icon size={26}/><span>{categories[item.category][l]} · {item.status[l]}</span><button autoFocus aria-label={t('닫기','Close')} onClick={()=>modal.current?.close()}><X/></button></div>
+ <div className="dialogBar"><ProjectIcon project={item} size={26}/><span>{categories[item.category][l]} · {item.status[l]}</span><button autoFocus aria-label={t('닫기','Close')} onClick={()=>modal.current?.close()}><X/></button></div>
  <h2 id="detail">{item.name}</h2><p className="lead">{item.summary[l]}</p>
  <dl>{[[t('개발 기간','Development'),local(item.period)],[t('구성','Team'),item.team[l]],[t('담당 역할','Role'),item.role[l]],[t('코드 작성','Code authorship'),item.ai[l]],[t('기술','Stack'),item.tags.join(' · ')]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+ {item.screens&&<Screens images={item.screens} l={l}/>}
  <h3>{t('개발 과정','Development notes')}</h3>
  <ul>{item.story.map(line=><li key={line[0]}>{line[l]}</li>)}</ul>
  {item.parts?.map(part=><details key={part.name}><summary>{part.name} <small>{part.date}</small></summary><p>{part.body[l]}</p>

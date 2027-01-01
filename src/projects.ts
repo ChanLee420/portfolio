@@ -5,6 +5,8 @@ export type Project = {
  name:string
  category:1|2|3|4|5
  icon:LucideIcon
+ logo?:string
+ screens?:{file:string, caption:Pair, alt:Pair}[]
  tags:string[]
  period:string|Pair
  status:Pair
@@ -38,14 +40,22 @@ export const projects:Project[]=[
  links:[['WebSocket · PR #54',github+'PU3-Lab/factory-space/pull/54'],['QA · PR #525',github+'PU3-Lab/factory-space/pull/525']]
 },
 {
- name:'OBSChzzk',category:2,icon:Radio,tags:['OBS Studio','Windows'],
+ name:'OBSChzzk',category:2,icon:Radio,logo:'./obschzzk/logo.png',tags:['OBS Studio','Windows'],
+ screens:[
+  {file:'./obschzzk/installer.png',caption:['통합 설치 프로그램 — 플러그인 선택 및 버전 확인','Unified installer — plugin selection and version checks'],alt:['세 플러그인의 설치 버전과 최신 버전을 비교하는 창','Installer comparing installed and latest versions of three plugins']},
+  {file:'./obschzzk/live-editor.png',caption:['LiveEditor — OBS 도크에서 방송 정보 편집','LiveEditor — editing stream information in an OBS dock'],alt:['방송 제목, 카테고리, 태그를 수정하는 도크','Dock with stream title, category and tag controls']},
+  {file:'./obschzzk/ping.png',caption:['Ping — Discord 및 X 방송 알림 설정','Ping — Discord and X notification settings'],alt:['Discord 메시지와 X 게시물 문구를 설정하는 창','Settings for Discord messages and X post templates']},
+  {file:'./obschzzk/event-test.png',caption:['Event — 브라우저 확장 프로그램 연결 테스트','Event — browser extension connection test'],alt:['OBS 연결 상태와 테스트 알림 전송 버튼','OBS connection status and test notification button']},
+  {file:'./obschzzk/event-alert.png',caption:['Event — OBS 팔로우 알림 표시','Event — follow alert displayed in OBS'],alt:['캐릭터와 팔로우 감사 문구가 표시된 알림','Follow notification showing a character and a thank-you message']}
+ ],
  period:'2026.09 –',status:ongoing,team:solo,
  role:['문제 정의 · 제품 기획 · 검증 · 배포 · 유지보수','Product planning, testing, releases and maintenance'],
  ai:['Codex가 설치기와 플러그인 코드 구현','Codex wrote the installer and plugin code.'],
  summary:['치지직 방송을 위한 알림과 정보 편집 플러그인 3개를 한 설치기에서 선택하고 업데이트할 수 있습니다.','A single installer lets streamers select and update three OBS plugins for CHZZK.'],
  story:[
  ['스트리머들이 세 플러그인을 함께 쓰고 싶어 했지만 GitHub에서 각각 설치 파일을 찾기 어려워했습니다. 2026년 11월부터 설치와 업데이트 과정을 한 화면으로 모았습니다.','Streamers wanted all three plugins but struggled to find individual downloads on GitHub. In November 2026 I brought installation and updates into one place.'],
- ['설치기는 OBS 버전과 설치된 파일을 확인하고 정식 릴리스를 받아 SHA-256으로 검사합니다. 한 플러그인의 설치가 실패해도 나머지는 계속 진행하고 결과를 각각 표시합니다.','The installer checks OBS and installed versions, verifies stable downloads with SHA-256 and reports each result separately so one failure does not interrupt other installations.']],
+ ['설치기는 OBS 버전과 설치된 파일을 확인하고 정식 릴리스를 받아 SHA-256으로 검사합니다. 한 플러그인의 설치가 실패해도 나머지는 계속 진행하고 결과를 각각 표시합니다.','The installer checks OBS and installed versions, verifies stable downloads with SHA-256 and reports each result separately so one failure does not interrupt other installations.'],
+ ['ChatGPT로 생성한 시안을 비교해 로고 형태와 색상 배치를 직접 결정했습니다. 민트색은 치지직, 흰색은 OBS Studio, 실버 그레이는 개발자 TereBin을 나타내며 세 갈래가 하나로 이어집니다. Codex로 로고를 ICO로 변환하고 설치기 실행 파일과 프로그램 창, README에 적용했습니다.','I compared concepts generated with ChatGPT and chose the shape and color layout. Three branches meet in one mark, with mint for CHZZK, white for OBS Studio and silver gray for me as the developer, TereBin. I used Codex to convert the logo to ICO and apply the design to the installer executable, application windows and README.']],
  outcome:['스트리머에게 배포한 뒤 사용 모습을 관찰하고 피드백을 받아 도크 크기, 알림음, 확장 프로그램 설치 방식을 개선했습니다.','After rollout, observation and streamer feedback led to changes in dock sizing, audio alerts and extension installation.'],
  parts:[
  {name:'Ping',date:'2026.09.28 –',repo:'OBSChzzkPing',release:'OBSChzzkPing-Release',body:['OBS 송출 후 치지직에서 실제 방송 시작을 확인합니다. 이전 방송 제목이 뜨던 문제는 최신 정보로 Discord 메시지를 직접 구성해 해결했습니다. X는 비용을 고려해 작성창만 채우고 게시 여부는 사용자가 결정합니다. TLA_Bot의 상시 서버 운영 부담을 줄이기 위해 Discord OAuth 승인과 웹훅 생성은 Cloudflare Workers가, 방송 확인과 알림 전송은 로컬 OBS가 맡습니다.','Ping checks that CHZZK is live after OBS starts. Building Discord embeds from current metadata avoids stale titles. To control API costs, it opens a prefilled X draft for the streamer to publish. To avoid maintaining an always-on server as I did for TLA_Bot, I split the work between Cloudflare Workers for Discord OAuth and webhook creation and local OBS for live checks and notifications.']},

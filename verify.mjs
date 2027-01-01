@@ -7,7 +7,7 @@ try{
  browser=await chromium.launch({channel:'chrome'})
  const page=await browser.newPage()
  page.setDefaultTimeout(3000)
- await page.goto(server.resolvedUrls.local[0]); assert(await page.locator('nav a').evaluateAll(as=>as.every(a=>document.querySelector(a.hash))))
+ await page.goto(process.env.PORTFOLIO_URL||server.resolvedUrls.local[0]); assert(await page.locator('nav a').evaluateAll(as=>as.every(a=>document.querySelector(a.hash))))
  for(const width of [1440,1024,768,390,320]){
   await page.setViewportSize({width,height:850})
   for(const lang of ['KO','EN']){
@@ -23,7 +23,7 @@ try{
      assert.deepEqual(await page.locator('.row strong').allTextContents(),['Potenup Traffic Simulation','Home Automation (2017 STEAM R&E)'])
      for(const [idx,row] of (await page.locator('.row').all()).entries()){
       await row.click()
-      const dialog=page.locator('dialog')
+      const dialog=page.locator('dialog[aria-labelledby=detail]')
       assert((await dialog.innerText()).includes(lang==='KO'?'연구·시뮬레이션':'Research & Simulation'))
       assert((await dialog.innerText()).includes((lang==='KO'?['차량 제어','수면 판별']:['Vehicle control','sleep detection'])[idx]))
       assert.equal(await dialog.locator('a').count(),1)
@@ -31,12 +31,34 @@ try{
      }
     }
    }
-   for(const row of await page.locator('.row').all()){ await row.click(); assert(await page.locator('dialog li').count()>0);assert(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth))
-   assert(await page.locator('dialog').isVisible()); for(const part of await page.locator('dialog summary').all()) {await part.click(); assert(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth))}
+   for(const row of await page.locator('.row').all()){ await row.click(); assert(await page.locator('dialog li').count()>0);assert(await page.locator('dialog[aria-labelledby=detail]').evaluate(d=>d.scrollWidth<=d.clientWidth))
+   assert(await page.locator('dialog[aria-labelledby=detail]').isVisible()); for(const part of await page.locator('dialog summary').all()) {await part.click(); assert(await page.locator('dialog[aria-labelledby=detail]').evaluate(d=>d.scrollWidth<=d.clientWidth))}
    assert(await page.locator('dialog a').evaluateAll(as=>as.every(a=>a.protocol==='https:'&&a.target==='_blank'&&a.rel.includes('noreferrer'))))
-   if(await page.locator('#detail').innerText()==='OBSChzzk')assert.equal(await page.locator('details a').count(),6)
+   if(await page.locator('#detail').innerText()==='OBSChzzk'){
+    assert.equal(await page.locator('details a').count(),6)
+    assert((await page.locator('article').innerText()).includes(lang==='KO'?'민트색':'mint for CHZZK'))
+    assert.equal(await page.locator('.projectLogo').count(),2)
+    await page.locator('.projectLogo').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
+    const thumbs=page.locator('.screens button')
+    assert.equal(await thumbs.count(),5)
+    for(const [i,thumb] of (await thumbs.all()).entries()){
+     await thumb.click()
+     const viewer=page.locator('.viewer')
+     assert(await viewer.isVisible())
+     const pic=viewer.locator('img')
+     await pic.evaluate(img=>img.decode())
+     assert.equal(await viewer.locator('span').innerText(),await thumb.innerText())
+     assert(await pic.evaluate(img=>img.naturalWidth>0&&img.width<=img.parentElement.clientWidth+1))
+     await viewer.locator('[aria-pressed]').click()
+     assert(await pic.evaluate(img=>img.width===img.naturalWidth))
+     if(i%2)await viewer.locator('button').last().click()
+     else await page.keyboard.press('Escape')
+     assert(!await viewer.isVisible())
+     assert(await page.locator('#detail').isVisible())
+    }
+   }
    await page.keyboard.press('Escape')
-   assert(!await page.locator('dialog').isVisible()) }
+   assert(!await page.locator('dialog[aria-labelledby=detail]').isVisible()) }
    if(width<768){
     await page.locator('header button').last().click()
     await page.locator('nav a').first().click()
