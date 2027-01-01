@@ -39,14 +39,20 @@ try{
     assert((await page.locator('article').innerText()).includes(lang==='KO'?'민트색':'mint for CHZZK'))
     assert.equal(await page.locator('.projectLogo').count(),2)
     await page.locator('.projectLogo').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
-    const thumbs=page.locator('.screens button')
-    assert.equal(await thumbs.count(),5)
+   }
+   const expected={OBSChzzk:5,'NRNR Portfolio':2,event_package:1,'세상에 한 획을 그을':1}
+   const count=expected[await page.locator('#detail').innerText()]??0
+   const thumbs=page.locator('.screens button')
+   assert.equal(await thumbs.count(),count)
+   if(count){
     for(const [i,thumb] of (await thumbs.all()).entries()){
      await thumb.click()
      const viewer=page.locator('.viewer')
      assert(await viewer.isVisible())
      const pic=viewer.locator('img')
      await pic.evaluate(img=>img.decode())
+     assert.equal(await pic.getAttribute('alt'),await thumb.locator('img').getAttribute('alt'))
+     assert.equal(/[가-힣]/.test(await pic.getAttribute('alt')),lang==='KO')
      assert.equal(await viewer.locator('span').innerText(),await thumb.innerText())
      assert(await pic.evaluate(img=>img.naturalWidth>0&&img.width<=img.parentElement.clientWidth+1))
      await viewer.locator('[aria-pressed]').click()

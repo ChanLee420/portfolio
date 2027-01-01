@@ -89,6 +89,9 @@ export const projects:Project[]=[
 },
 {
  name:'event_package',category:3,icon:Monitor,tags:['.NET 7','Windows'],period:'2026.09.21 –',status:ongoing,team:solo,
+ screens:[
+  {file:'./gallery/event-package-customer-admin.png',caption:['고객용 접수 화면과 스태프용 짐보관 관리 화면','Customer check-in and staff luggage management screens'],alt:['왼쪽에 이름과 연락처 입력 양식, 오른쪽에 보관 건수와 검색, 결번 관리 기능이 있는 빈 고객 목록','A check-in form on the left and an empty staff dashboard with storage counts, search and number exclusions on the right']}
+ ],
  role:['현장 기획 · 요구사항 정의 · 기기 테스트 · 배포 및 운영','Field research, requirements, device testing, releases and operations'],
  ai:['AI가 코드 구현과 리팩터링 담당','AI handled coding and refactoring.'],
  summary:['행사 짐보관소의 종이 명부를 고객용 접수 화면과 직원용 보관·수령 화면으로 바꿨습니다.','Replaced paper logs at event storage counters with customer check-in and staff pickup screens.'],
@@ -133,6 +136,10 @@ export const projects:Project[]=[
 },
 {
  name:'NRNR Portfolio',category:4,icon:Globe,tags:['React','GitHub Pages'],period:'2024.02.06 –',status:ongoing,team:['디자이너와 협업','Designer collaboration'],
+ screens:[
+  {file:'./gallery/nrnr-design-draft.png',caption:['디자이너 냐롱냐롱이 제공한 초기 시안','Initial layout by designer NyarongNyarong'],alt:['짙은 회색 메뉴와 넓은 흰색 콘텐츠 영역으로 나뉜 디자인 시안','Design draft with a dark gray sidebar and a wide white content area']},
+  {file:'./gallery/nrnr-gallery.png',caption:['시안을 바탕으로 React로 구현한 작품 갤러리','React gallery based on the designer’s layout'],alt:['왼쪽 메뉴 옆에 디자인 작품이 격자로 배열된 화면. 연락처와 QR 코드는 가려져 있습니다.','A grid of design work beside a sidebar, with contact details and QR codes masked']}
+ ],
  role:['웹 개발 · 기능 제안 · 배포 · 유지보수','Web development, feature proposals, deployment and maintenance'],
  ai:['초기 버전 직접 작성 · 2026년 7월 Codex로 리팩터링','I wrote the original site. Codex refactored it in July 2026.'],
  summary:['디자이너의 시안을 바탕으로 작품을 연도와 종류별로 탐색하고 확대해 보는 갤러리를 만들었습니다.','Built a designer’s gallery with year and category filters and enlarged image views.'],
@@ -145,6 +152,9 @@ export const projects:Project[]=[
 },
 {
  name:'세상에 한 획을 그을',category:1,icon:BookOpen,tags:['Unity','C#','Python'],period:'2025.05.08 – 07.17',status:['외주 중단','Halted'],team:['5명 · 개발 1명','5 people · sole developer'],
+ screens:[
+  {file:'./gallery/geul-development-choices.webp',caption:['개발 중 화면 · 정적 일러스트와 VTube Studio 모델을 함께 표시한 선택지 UI','In-development choice screen combining an illustration with a VTube Studio feed'],alt:['왼쪽 캐릭터 일러스트와 오른쪽 버츄얼 모델 앞에 파란색과 흰색 선택지가 표시된 화면','A character illustration on the left and a virtual model on the right behind blue and white choice bars']}
+ ],
  role:['Unity 개발 · 치지직 채팅 연동','Unity development and CHZZK chat integration'],ai:manual,
  summary:['치지직 채팅 투표를 받는 라이브 노벨로, 대사를 코드에서 분리해 장면 편집 방식을 개선했습니다.','A chat-driven visual novel with CHZZK voting and editable scene data separate from playback code.'],
  story:[

@@ -24,7 +24,7 @@ function Screens({images,l}:{images:NonNullable<Project['screens']>,l:number}){
  const image=images[current]
 
  return <>
-  <h3>{l?'Screenshots':'실행 화면'}</h3>
+  <h3>{l?'Gallery':'갤러리'}</h3>
   <div className="screens">
    {images.map((screen,i)=><button key={screen.file} aria-haspopup="dialog" onClick={()=>{
     setCurrent(i);setFull(false);viewer.current?.showModal()

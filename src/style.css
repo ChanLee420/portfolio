@@ -97,6 +97,9 @@ article{padding-top:0;overflow-wrap:anywhere}
 .screens button{text-align:left;align-self:start;font-size:13px;line-height:1.5;cursor:zoom-in}
 .screens img{width:100%;height:132px;object-fit:contain;border:1px solid #ddd;border-radius:6px;background:#f6f6f6;margin-bottom:6px}
 .screens button:hover img{border-color:#333}
+.screens:has(>button:only-child){grid-template-columns:1fr}
+.screens:has(>button:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.screens button:only-child img,.screens:not(:has(>button:nth-child(3))) img{height:auto;aspect-ratio:16/9}
 .viewer[open]{display:flex;flex-direction:column;width:min(1100px,96vw);height:92dvh;max-height:92dvh;overflow:hidden}
 .viewerBar{display:flex;align-items:center;padding:12px;gap:12px;font-size:14px}
 .viewerBar span{margin-right:auto}
